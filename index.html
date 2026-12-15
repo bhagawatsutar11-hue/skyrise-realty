@@ -30,16 +30,37 @@ footer{background:#091827;color:#cbd5df;text-align:center;padding:22px;font-size
 .photo-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.photo-preview img{width:105px;height:85px;object-fit:cover;border-radius:7px;border:1px solid #ddd}
 @media(max-width:600px){.post-form{grid-template-columns:1fr;padding:18px}.post-form .full{grid-column:auto}}
 
+
+.service-action{width:100%;text-align:left;font:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.service-action:hover{transform:translateY(-3px);box-shadow:0 10px 25px #10243a18}
+.service-link{display:inline-block;margin-top:12px;color:#9b7027;font-weight:800}
+.slide-overlay{position:fixed;inset:0;background:#091827cc;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.slide-overlay.open{display:flex}
+.slide-panel{background:#fff;width:min(680px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:28px;position:relative;animation:slideIn .22s ease}
+@keyframes slideIn{from{transform:translateY(24px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.slide-close{position:absolute;right:14px;top:12px;border:0;background:#edf1f5;border-radius:50%;width:38px;height:38px;font-size:23px;cursor:pointer}
+.slide-panel h2{color:var(--navy);margin:4px 45px 12px 0}
+.slide-panel p{color:var(--muted)}
+.slide-panel .btn{border:0;cursor:pointer}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home">SKYRISE <span>REALTY</span></a><nav><a href="#home">मुख्यपृष्ठ</a><a href="#services">सेवा</a><a href="#properties">प्रॉपर्टीज</a><a href="#about">आमच्याबद्दल</a><a href="#contact">संपर्क</a></nav></div></header>
 <main>
+
+<div class="slide-overlay" id="service-slide" role="dialog" aria-modal="true" aria-labelledby="slide-title">
+ <div class="slide-panel"><button class="slide-close" type="button" id="slide-close" aria-label="बंद करा">×</button>
+ <div class="eyebrow">SKYRISE REALTY</div><h2 id="slide-title">सेवेची माहिती</h2><div id="slide-content"></div>
+ <a class="btn" id="slide-whatsapp" href="https://wa.me/918459380436" target="_blank" rel="noopener">WhatsApp वर चौकशी करा</a>
+ <a class="btn outline" href="#properties" id="slide-properties">उपलब्ध प्रॉपर्टीज पहा</a>
+ </div></div>
+
 <section class="hero" id="home"><div class="wrap"><div class="hero-content"><div class="eyebrow">Your Property. Our Priority.</div><h1>तुमच्या स्वप्नातील घराचा<br>विश्वासू साथीदार</h1><p>पुणे आणि परिसरात घर, फ्लॅट, प्लॉट किंवा गुंतवणुकीसाठी योग्य प्रॉपर्टी शोधा. खरेदी, विक्री आणि भाड्याने देण्यासाठी विश्वासार्ह मार्गदर्शन.</p><a class="btn" href="#properties">प्रॉपर्टीज पहा</a><a class="btn outline" href="#contact">आमच्याशी संपर्क करा</a></div></div></section>
 <section id="services"><div class="wrap"><div class="section-head"><h2>आमच्या सेवा</h2><p>प्रॉपर्टी व्यवहाराच्या प्रत्येक टप्प्यावर मदत</p></div><div class="services">
-<div class="service"><b>घर / फ्लॅट खरेदी</b><p>तुमच्या बजेट आणि गरजेनुसार योग्य घर किंवा फ्लॅट शोधण्यासाठी मदत.</p></div>
-<div class="service"><b>प्रॉपर्टी विक्री</b><p>तुमची प्रॉपर्टी योग्य ग्राहकांपर्यंत पोहोचवण्यासाठी मार्गदर्शन.</p></div>
-<div class="service"><b>भाड्याने देणे / घेणे</b><p>रेसिडेन्शियल आणि कमर्शियल प्रॉपर्टीसाठी भाडे व्यवहारात सहाय्य.</p></div>
+<button class="service service-action" type="button" data-slide="buy"><b>घर / फ्लॅट खरेदी</b><p>तुमच्या बजेट आणि गरजेनुसार योग्य घर किंवा फ्लॅट शोधण्यासाठी मदत.</p><span class="service-link">माहिती पहा →</span></button>
+<button class="service service-action" type="button" data-slide="sell"><b>प्रॉपर्टी विक्री</b><p>तुमची प्रॉपर्टी योग्य ग्राहकांपर्यंत पोहोचवण्यासाठी मार्गदर्शन.</p><span class="service-link">माहिती पहा →</span></button>
+<button class="service service-action" type="button" data-slide="rent"><b>भाड्याने देणे / घेणे</b><p>रेसिडेन्शियल आणि कमर्शियल प्रॉपर्टीसाठी भाडे व्यवहारात सहाय्य.</p><span class="service-link">माहिती पहा →</span></button>
 </div></div></section>
 <section class="properties" id="properties"><div class="wrap"><div class="section-head"><h2>निवडक प्रॉपर्टीज</h2><p>सध्या उपलब्ध / चौकशीसाठी नमुना लिस्टिंग</p></div><div class="cards">
 <article class="card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Modern apartment"><div class="card-body"><span class="tag">विक्रीसाठी • 1 BHK</span><h3>कात्रज – मांगडेवाडी</h3><div class="price">₹20 लाख</div><p>खोपडे नगर फाट्याजवळ प्रस्तावित मेट्रो स्टेशन परिसर.</p><a class="btn" href="https://wa.me/918459380436?text=Katraj-Mangdewadi%201BHK%20property%20details%20please">चौकशी करा</a></div></article>
@@ -103,6 +124,34 @@ footer{background:#091827;color:#cbd5df;text-align:center;padding:22px;font-size
      window.open('https://wa.me/918459380436?text='+encodeURIComponent(message),'_blank');
    }
  });
+})();
+</script>
+
+
+<script>
+(function(){
+ const overlay=document.getElementById('service-slide');
+ const title=document.getElementById('slide-title');
+ const content=document.getElementById('slide-content');
+ const wa=document.getElementById('slide-whatsapp');
+ const data={
+  buy:{title:'घर / फ्लॅट खरेदी',body:'तुमचे बजेट, परिसर आणि घराचा प्रकार सांगा. SKYRISE REALTY तुमच्यासाठी योग्य उपलब्ध पर्याय शोधण्यात मदत करेल.',msg:'नमस्कार SKYRISE REALTY, मला घर / फ्लॅट खरेदी करायचा आहे. कृपया उपलब्ध पर्याय व माहिती पाठवा.'},
+  sell:{title:'प्रॉपर्टी विक्री',body:'तुमची प्रॉपर्टी विक्रीसाठी नोंदवा. प्रॉपर्टीचा प्रकार, परिसर, अपेक्षित किंमत आणि फोटो Property Posting Form मधून पाठवा.',msg:'नमस्कार SKYRISE REALTY, मला माझी प्रॉपर्टी विक्रीसाठी नोंदवायची आहे. कृपया मार्गदर्शन करा.'},
+  rent:{title:'भाड्याने देणे / घेणे',body:'घर, फ्लॅट, दुकान किंवा ऑफिस भाड्याने देण्यासाठी अथवा घेण्यासाठी परिसर, बजेट आणि आवश्यक माहिती आम्हाला कळवा.',msg:'नमस्कार SKYRISE REALTY, मला प्रॉपर्टी भाड्याने द्यायची / घ्यायची आहे. कृपया माहिती द्या.'}
+ };
+ function close(){overlay.classList.remove('open');document.body.style.overflow=''}
+ document.querySelectorAll('[data-slide]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   const item=data[btn.dataset.slide];if(!item)return;
+   title.textContent=item.title;content.textContent=item.body;
+   wa.href='https://wa.me/918459380436?text='+encodeURIComponent(item.msg);
+   overlay.classList.add('open');document.body.style.overflow='hidden';
+  });
+ });
+ document.getElementById('slide-close').addEventListener('click',close);
+ overlay.addEventListener('click',function(e){if(e.target===overlay)close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ document.getElementById('slide-properties').addEventListener('click',close);
 })();
 </script>
 
